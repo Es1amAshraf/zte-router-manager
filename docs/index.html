@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetOps H188A — ZTE Router Manager & VDSL2 Diagnostics</title>
+  <meta name="description" content="Cyber-grade Android app for ZTE ZXHN H188A routers in Egypt (WE, Orange, Vodafone, Etisalat). Renew IP in 1 tap, live Wi-Fi radar, VDSL2 diagnostics & monthly usage." />
+  <link rel="icon" href="assets/app_icon.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #070C0E;
+      --card: #0E171B;
+      --border: #173038;
+      --neon: #00E5A3;
+      --cyan: #22D3EE;
+      --text: #E6F1F5;
+      --muted: #8FA8B2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0D2624 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 20px 60px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost {
+      background: transparent; color: var(--neon); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; text-decoration: none;
+    }
+    .hero { text-align: center; padding: 56px 12px 40px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(0, 229, 163, 0.12); color: var(--neon);
+      border: 1px solid rgba(0, 229, 163, 0.35); font-size: 0.82rem; font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.02em; margin-bottom: 14px; }
+    .hero p { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon), var(--cyan));
+      color: #031512; font-weight: 800; padding: 14px 28px; border-radius: 12px;
+      text-decoration: none; font-size: 1.05rem; box-shadow: 0 0 24px rgba(0,229,163,0.3);
+    }
+    .btn-secondary {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      font-weight: 600; padding: 14px 24px; border-radius: 12px; text-decoration: none;
+    }
+    .screens {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px; margin: 44px 0;
+    }
+    .screens img {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px; margin-top: 24px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h3 { color: var(--neon); margin-bottom: 8px; font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .steps { margin-top: 44px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .steps h2 { margin-bottom: 14px; }
+    .steps ol { padding-inline-start: 22px; color: var(--muted); }
+    .steps li { margin-bottom: 8px; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    footer a { color: var(--neon); text-decoration: none; }
+    .ar { display: none; direction: rtl; }
+    body.rtl .en { display: none; }
+    body.rtl .ar { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="assets/app_icon.png" alt="NetOps H188A" />
+        <span>NetOps H188A</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="document.body.classList.toggle('rtl')">EN / عربي</button>
+        <a class="btn-ghost" href="https://github.com/Es1amAshraf/zte-router-manager" target="_blank">GitHub</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badge">WE · ORANGE · VODAFONE · ETISALAT EGYPT</div>
+      <h1 class="en">Take Full Control of Your ZTE H188A</h1>
+      <h1 class="ar">تحكم كامل في راوتر ZTE H188A من موبايلك</h1>
+
+      <p class="en">Cyber-grade Android command center for Egyptian VDSL2 routers. Renew your Public IP in one tap without rebooting, scan devices with a live 360° Wi-Fi radar, diagnose copper line faults, and track monthly data usage.</p>
+      <p class="ar">تطبيق أندرويد متكامل لمستخدمي راوتر ZTE H188A في مصر. غيّر الـ Public IP بضغطة زر بدون رسترة، راقب أجهزتك على رادار حي، اكشف أعطال خط الـ VDSL2، واحسب استهلاكك الشهري بدقة.</p>
+
+      <div class="cta-group">
+        <a class="btn-primary" href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk">
+          <span class="en">⬇ Download Latest APK</span>
+          <span class="ar">⬇ تحميل أحدث نسخة APK مباشرة</span>
+        </a>
+        <a class="btn-secondary" href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest" target="_blank">
+          <span class="en">View Release Notes</span>
+          <span class="ar">تفاصيل الإصدار</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="screens">
+      <img src="assets/home.jpg" alt="Home Dashboard" />
+      <img src="assets/radar.jpg" alt="Live Wi-Fi Radar" />
+      <img src="assets/diagnostics.jpg" alt="VDSL2 Diagnostics & Ping" />
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 class="en">⚡ 1-Tap Public IP Renewal</h3>
+        <h3 class="ar">⚡ رسترة الـ IP بضغطة زر</h3>
+        <p class="en">Reconnects your VDSL PPPoE session directly in seconds without waiting for a full router reboot.</p>
+        <p class="ar">يفصل ويعيد توصيل الـ PPPoE خلال ثوانٍ لتغيير الـ IP بدون إعادة تشغيل الراوتر.</p>
+      </div>
+      <div class="card">
+        <h3 class="en">📡 Live 360° Wi-Fi Radar</h3>
+        <h3 class="ar">📡 رادار الشبكة والأجهزة الحي</h3>
+        <p class="en">Visualizes 2.4GHz &amp; 5GHz clients, highlights stranger devices, and lets you block/unblock MACs instantly.</p>
+        <p class="ar">يعرض الأجهزة المتصلة على الترددين مع تنبيه الغرباء وحظر وفك حظر أي جهاز فوراً.</p>
+      </div>
+      <div class="card">
+        <h3 class="en">🩺 VDSL2 Diagnostics &amp; Ping</h3>
+        <h3 class="ar">🩺 تشخيص الأعطال و Ping/Trace</h3>
+        <p class="en">Reads SNR, Attenuation &amp; CRC errors, probes Gateway/DNS, and includes Ping &amp; Traceroute tools.</p>
+        <p class="ar">يحلل الـ SNR والتوهين والأخطاء ويضم أدوات Ping و Traceroute مدمجة.</p>
+      </div>
+      <div class="card">
+        <h3 class="en">📊 Monthly Usage &amp; Fingerprint</h3>
+        <h3 class="ar">📊 الاستهلاك الشهري والبصمة</h3>
+        <p class="en">Tracks cumulative monthly GB usage across reboots and secures your login inside Android Keystore.</p>
+        <p class="ar">يحسب استهلاك الشهر التراكمي حتى مع الرسترة، ويدعم الدخول بالبصمة عبر Keystore.</p>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2 class="en">How to Install</h2>
+      <h2 class="ar">طريقة التحميل والتثبيت</h2>
+      <ol class="en">
+        <li>Tap <strong>Download Latest APK</strong> above to get <code>app-release.apk</code>.</li>
+        <li>Open the file on Android and allow <em>Install unknown apps</em> if prompted.</li>
+        <li>Connect to your ZTE H188A Wi-Fi, sign in with <code>192.168.1.1</code> and <code>user</code>, and enable Fingerprint Login.</li>
+      </ol>
+      <ol class="ar">
+        <li>اضغط على زر <strong>تحميل أحدث نسخة APK مباشرة</strong> بالأعلى.</li>
+        <li>افتح ملف <code>app-release.apk</code> على الموبايل وفعّل <em>التثبيت من مصادر غير معروفة</em> إذا طُلب.</li>
+        <li>اتصل بواي فاي الراوتر وسجل الدخول بـ <code>192.168.1.1</code> و <code>user</code>، وفعّل الدخول بالبصمة.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <span>NetOps H188A · Open Source (MIT)</span>
+      <span>
+        <a href="https://github.com/Es1amAshraf/zte-router-manager/blob/main/PRIVACY.md">Privacy Policy</a> ·
+        <a href="https://github.com/Es1amAshraf/zte-router-manager/issues/new/choose">Report Bug</a> ·
+        <a href="https://eslam.is-a.dev">eslam.is-a.dev</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

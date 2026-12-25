@@ -10,6 +10,11 @@
     <img src="https://img.shields.io/badge/ISPs-WE%20%7C%20Orange%20%7C%20Vodafone%20%7C%20Etisalat-orange?style=for-the-badge" />
     <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" />
   </p>
+
+  <p>
+    <a href="https://es1amashraf.github.io/zte-router-manager/"><img src="https://img.shields.io/badge/Official%20Website-es1amashraf.github.io-00E5A3?style=for-the-badge" /></a>
+    <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk"><img src="https://img.shields.io/badge/Download%20Latest-APK-22D3EE?style=for-the-badge&logo=android&logoColor=black" /></a>
+  </p>
 </div>
 
 ---
@@ -70,9 +75,8 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 ## 📥 Download & Install (Android APK) | طريقة التحميل والتثبيت
 
 ### 🇬🇧 English Instructions
-1. Open the **[Releases](https://github.com/Es1amAshraf/zte-router-manager/releases/latest)** page on your Android phone.
-2. Under **Assets**, tap **`app-release.apk`** to download it.
-3. Open the downloaded `.apk` file — if prompted, allow **"Install unknown apps"** for your browser/file manager.
+1. Tap **[Download Latest APK](https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk)** (always points to the newest release) or visit the **[Official Website](https://es1amashraf.github.io/zte-router-manager/)**.
+2. Open the downloaded `.apk` file — if prompted, allow **"Install unknown apps"** for your browser/file manager.
 4. Connect to your **ZTE H188A** Wi-Fi network, open **NetOps H188A**, and sign in with:
    - **Router IP:** `192.168.1.1`
    - **Username:** `user`
@@ -80,9 +84,8 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
    - *(Optional)* Enable **"Save password in Keystore & use Fingerprint"** for instant fingerprint sign-in.
 
 ### 🇪🇬 خطوات التحميل والتثبيت على أندرويد (بالعربي)
-1. افتح صفحة **[Releases](https://github.com/Es1amAshraf/zte-router-manager/releases/latest)** من موبايلك.
-2. في قسم **Assets** بالأسفل، اضغط على ملف **`app-release.apk`** لتحميله.
-3. افتح الملف بعد التحميل لتثبيته — وإذا طلب أندرويد الصلاحية، فعّل **"التثبيت من مصادر غير معروفة / Install unknown apps"**.
+1. اضغط مباشرة على **[تحميل أحدث نسخة APK](https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk)** (الرابط يحدّث تلقائياً لأعلى إصدار) أو افتح **[الموقع الرسمي](https://es1amashraf.github.io/zte-router-manager/)**.
+2. افتح الملف بعد التحميل لتثبيته — وإذا طلب أندرويد الصلاحية، فعّل **"التثبيت من مصادر غير معروفة / Install unknown apps"**.
 4. تأكد من اتصالك بشبكة واي فاي الراوتر، وافتح تطبيق **NetOps H188A** وسجّل الدخول بـ:
    - **عنوان الراوتر:** `192.168.1.1`
    - **اسم المستخدم:** `user`
