@@ -8,6 +8,7 @@ class WifiRadarWidget extends StatefulWidget {
   final String Function(ConnectedDevice) nameResolver;
   final bool Function(ConnectedDevice) isStranger;
   final String title;
+  final void Function(ConnectedDevice)? onDeviceTap;
 
   const WifiRadarWidget({
     super.key,
@@ -15,6 +16,7 @@ class WifiRadarWidget extends StatefulWidget {
     required this.nameResolver,
     required this.isStranger,
     required this.title,
+    this.onDeviceTap,
   });
 
   @override
@@ -24,6 +26,8 @@ class WifiRadarWidget extends StatefulWidget {
 class _WifiRadarWidgetState extends State<WifiRadarWidget>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
+  final TransformationController _transformController = TransformationController();
+  bool _isZoomed = false;
 
   @override
   void initState() {
@@ -32,12 +36,63 @@ class _WifiRadarWidgetState extends State<WifiRadarWidget>
       vsync: this,
       duration: const Duration(seconds: 4),
     )..repeat();
+    _transformController.addListener(_onTransformChanged);
+  }
+
+  void _onTransformChanged() {
+    final scale = _transformController.value.getMaxScaleOnAxis();
+    final zoomed = scale > 1.05;
+    if (zoomed != _isZoomed && mounted) {
+      setState(() => _isZoomed = zoomed);
+    }
+  }
+
+  void _resetZoom() {
+    _transformController.value = Matrix4.identity();
   }
 
   @override
   void dispose() {
+    _transformController.removeListener(_onTransformChanged);
+    _transformController.dispose();
     _controller.dispose();
     super.dispose();
+  }
+
+  static List<Offset> computeDevicePositions(List<ConnectedDevice> devices, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = math.min(size.width, size.height) / 2 - 14;
+    final positions = <Offset>[];
+    for (var i = 0; i < devices.length; i++) {
+      final d = devices[i];
+      final hash = d.macAddress.codeUnits.fold<int>(0, (p, c) => (p * 31 + c) & 0xFFFF);
+      final angle = ((hash % 360) + i * 37) * math.pi / 180.0;
+      final is5g = d.interfaceAlias.contains('5') || d.interfaceAlias.contains('6');
+      final distFactor = is5g ? 0.42 + ((hash % 20) / 100.0) : 0.72 + ((hash % 20) / 100.0);
+      positions.add(Offset(
+        center.dx + radius * distFactor * math.cos(angle),
+        center.dy + radius * distFactor * math.sin(angle),
+      ));
+    }
+    return positions;
+  }
+
+  void _handleTapUp(TapUpDetails details, Size size) {
+    if (widget.onDeviceTap == null || widget.devices.isEmpty) return;
+    final positions = computeDevicePositions(widget.devices, size);
+    const hitRadius = 26.0;
+    ConnectedDevice? closest;
+    double bestDist = hitRadius;
+    for (var i = 0; i < positions.length; i++) {
+      final dist = (positions[i] - details.localPosition).distance;
+      if (dist <= bestDist) {
+        bestDist = dist;
+        closest = widget.devices[i];
+      }
+    }
+    if (closest != null) {
+      widget.onDeviceTap!(closest);
+    }
   }
 
   @override
@@ -55,44 +110,76 @@ class _WifiRadarWidgetState extends State<WifiRadarWidget>
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  widget.title,
-                  style: const TextStyle(
-                    color: Colors.tealAccent,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.tealAccent.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
+                Expanded(
                   child: Text(
-                    '${widget.devices.length} LIVE',
+                    widget.title,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.tealAccent,
-                      fontSize: 11,
                       fontWeight: FontWeight.bold,
+                      fontSize: 16,
                     ),
                   ),
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (_isZoomed)
+                      IconButton(
+                        icon: const Icon(Icons.center_focus_strong, color: Colors.tealAccent, size: 20),
+                        tooltip: 'Reset Zoom',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: _resetZoom,
+                      ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.tealAccent.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        '${widget.devices.length} LIVE',
+                        style: const TextStyle(
+                          color: Colors.tealAccent,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
             const SizedBox(height: 12),
             SizedBox(
-              height: 250,
+              height: 260,
               width: double.infinity,
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (context, _) {
-                  return CustomPaint(
-                    painter: _RadarPainter(
-                      sweepAngle: _controller.value * 2 * math.pi,
-                      devices: widget.devices,
-                      nameResolver: widget.nameResolver,
-                      isStranger: widget.isStranger,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final size = Size(constraints.maxWidth, constraints.maxHeight);
+                  return InteractiveViewer(
+                    transformationController: _transformController,
+                    minScale: 1.0,
+                    maxScale: 4.0,
+                    boundaryMargin: const EdgeInsets.all(24),
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onDoubleTap: _resetZoom,
+                      onTapUp: (details) => _handleTapUp(details, size),
+                      child: AnimatedBuilder(
+                        animation: _controller,
+                        builder: (context, _) {
+                          return CustomPaint(
+                            size: size,
+                            painter: _RadarPainter(
+                              sweepAngle: _controller.value * 2 * math.pi,
+                              devices: widget.devices,
+                              nameResolver: widget.nameResolver,
+                              isStranger: widget.isStranger,
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   );
                 },
@@ -206,16 +293,11 @@ class _RadarPainter extends CustomPainter {
     );
 
     // Plot devices deterministically by MAC hash
+    final positions = _WifiRadarWidgetState.computeDevicePositions(devices, size);
     for (var i = 0; i < devices.length; i++) {
       final d = devices[i];
-      final hash = d.macAddress.codeUnits.fold<int>(0, (p, c) => (p * 31 + c) & 0xFFFF);
-      final angle = ((hash % 360) + i * 37) * math.pi / 180.0;
       final is5g = d.interfaceAlias.contains('5') || d.interfaceAlias.contains('6');
-      final distFactor = is5g ? 0.42 + ((hash % 20) / 100.0) : 0.72 + ((hash % 20) / 100.0);
-      final pt = Offset(
-        center.dx + radius * distFactor * math.cos(angle),
-        center.dy + radius * distFactor * math.sin(angle),
-      );
+      final pt = positions[i];
 
       final stranger = isStranger(d);
       final dotColor = stranger

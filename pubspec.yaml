@@ -1,7 +1,7 @@
 name: zte_router_manager
 description: A Flutter manager and VDSL network diagnostics app for ZTE H188A routers.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.4.0+5
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -18,6 +18,8 @@ dependencies:
   qr_flutter: ^4.1.0
   local_auth: ^2.3.0
   flutter_secure_storage: ^9.2.2
+  workmanager: ^0.10.10
+  flutter_local_notifications: ^18.0.1
 
 dev_dependencies:
   flutter_test:

@@ -4,8 +4,11 @@ import 'package:provider/provider.dart';
 import 'providers/router_provider.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/login_screen.dart';
+import 'services/background_monitor_service.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await BackgroundMonitorService.init();
   runApp(
     ChangeNotifierProvider(
       create: (_) => RouterProvider()..loadPreferences(),

@@ -2,6 +2,12 @@
 
 All notable changes to **NetOps H188A** are documented in this file.
 
+## [1.4.0] - 2026-12-25
+
+### Added
+- **Background Stranger Device Monitoring & Instant Alerts**: Periodic Android background worker (`workmanager` every 15 minutes) checks connected devices using saved Keystore credentials and fires local notifications (`flutter_local_notifications`) when a new/unknown MAC address joins the network.
+- **Interactive Wi-Fi Radar (Pinch-to-Zoom & Tap Device Cards)**: Zoom up to `4x` and pan inside `WifiRadarWidget` (double-tap or tap the reset icon to reset zoom), and tap any device dot on the radar to open its interactive bottom-sheet card with IP/MAC/Lease details and instant Rename, Trust, Static IP, and MAC Block actions.
+
 ## [1.3.5] - 2026-12-25
 
 ### Added

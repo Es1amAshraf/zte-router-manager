@@ -4,6 +4,7 @@ import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/router_models.dart';
+import '../services/background_monitor_service.dart';
 import '../services/local_storage_service.dart';
 import '../services/network_diagnostics_service.dart';
 import '../services/zte_router_client.dart';
@@ -28,6 +29,7 @@ class RouterProvider extends ChangeNotifier {
   bool _isArabic = false;
   bool _biometricAvailable = false;
   bool _biometricEnabled = false;
+  bool _bgMonitorEnabled = false;
   ThemeMode _themeMode = ThemeMode.system;
   String? _errorMessage;
 
@@ -43,6 +45,7 @@ class RouterProvider extends ChangeNotifier {
   bool get isArabic => _isArabic;
   bool get biometricAvailable => _biometricAvailable;
   bool get biometricEnabled => _biometricEnabled;
+  bool get bgMonitorEnabled => _bgMonitorEnabled;
   ThemeMode get themeMode => _themeMode;
   String? get errorMessage => _errorMessage;
 
@@ -65,9 +68,13 @@ class RouterProvider extends ChangeNotifier {
       _biometricEnabled = (prefs.getBool('biometric_enabled') ?? false) &&
           savedPass != null &&
           savedPass.isNotEmpty;
+      _bgMonitorEnabled = (prefs.getBool('bg_monitor_enabled') ?? false) &&
+          savedPass != null &&
+          savedPass.isNotEmpty;
     } catch (_) {
       _biometricAvailable = false;
       _biometricEnabled = false;
+      _bgMonitorEnabled = false;
     }
     notifyListeners();
   }
@@ -97,6 +104,21 @@ class RouterProvider extends ChangeNotifier {
     };
     await prefs.setString('app_theme', str);
     notifyListeners();
+  }
+
+  Future<bool> toggleBackgroundMonitor(bool enable) async {
+    if (enable) {
+      final savedPass = await _secureStorage.read(key: 'router_pass');
+      if (savedPass == null || savedPass.isEmpty) {
+        return false;
+      }
+    }
+    await BackgroundMonitorService.setEnabled(enable);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('bg_monitor_enabled', enable);
+    _bgMonitorEnabled = enable;
+    notifyListeners();
+    return true;
   }
 
   String displayNameForDevice(ConnectedDevice d) {

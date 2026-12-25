@@ -916,6 +916,7 @@ class _WifiAndDevicesTab extends StatelessWidget {
           nameResolver: provider.displayNameForDevice,
           isStranger: provider.isStrangerDevice,
           title: tr('LIVE WIFI & DEVICE RADAR', 'رادار الشبكة والأجهزة الحي'),
+          onDeviceTap: (d) => _showDeviceCardSheet(context, d),
         ),
         const SizedBox(height: 12),
         Text(tr('Wi-Fi Radios', 'بث الواي فاي (Radios)'), style: Theme.of(context).textTheme.titleMedium),
@@ -1054,6 +1055,131 @@ class _WifiAndDevicesTab extends StatelessWidget {
             ),
         ],
       ],
+    );
+  }
+
+  void _showDeviceCardSheet(BuildContext context, ConnectedDevice d) {
+    final provider = context.read<RouterProvider>();
+    final tr = provider.tr;
+    final label = provider.displayNameForDevice(d);
+    final isStranger = provider.isStrangerDevice(d);
+    final is5g = d.interfaceAlias.contains('5') || d.interfaceAlias.contains('6');
+
+    showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  CircleAvatar(
+                    backgroundColor: isStranger
+                        ? Colors.amber.withValues(alpha: 0.2)
+                        : Colors.teal.withValues(alpha: 0.15),
+                    child: Icon(
+                      isStranger ? Icons.new_releases : Icons.devices,
+                      color: isStranger ? Colors.orange : Colors.teal,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          label,
+                          style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          isStranger
+                              ? tr('New / Stranger Device', 'جهاز جديد / غريب')
+                              : (is5g ? '5 GHz • ${d.interfaceAlias}' : '2.4 GHz • ${d.interfaceAlias}'),
+                          style: TextStyle(
+                            color: isStranger ? Colors.orange : Theme.of(ctx).textTheme.bodySmall?.color,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              ListTile(
+                dense: true,
+                leading: const Icon(Icons.lan_outlined),
+                title: Text(tr('IP Address', 'عنوان الـ IP')),
+                trailing: SelectableText(d.ipAddress, style: const TextStyle(fontFamily: 'monospace')),
+              ),
+              ListTile(
+                dense: true,
+                leading: const Icon(Icons.memory_outlined),
+                title: Text(tr('MAC Address', 'عنوان الماك (MAC)')),
+                trailing: SelectableText(d.macAddress, style: const TextStyle(fontFamily: 'monospace')),
+              ),
+              ListTile(
+                dense: true,
+                leading: const Icon(Icons.timer_outlined),
+                title: Text(tr('Lease Time', 'مدة الإيجار')),
+                trailing: Text(d.leaseTime),
+              ),
+              const Divider(),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ActionChip(
+                    avatar: const Icon(Icons.edit_outlined, size: 18),
+                    label: Text(tr('Rename', 'تسمية')),
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      _renameDeviceDialog(context, d, label);
+                    },
+                  ),
+                  if (isStranger)
+                    ActionChip(
+                      avatar: const Icon(Icons.verified_user_outlined, size: 18),
+                      label: Text(tr('Mark Known', 'اعتماد كمعروف')),
+                      onPressed: () {
+                        Navigator.pop(ctx);
+                        provider.markDeviceKnown(d.macAddress);
+                      },
+                    ),
+                  ActionChip(
+                    avatar: const Icon(Icons.push_pin_outlined, size: 18),
+                    label: Text(tr('Pin Static IP', 'تثبيت IP')),
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      provider.addStaticDhcpBinding(macAddress: d.macAddress, ipAddress: d.ipAddress);
+                    },
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.block, size: 18, color: Colors.red),
+                    label: Text(tr('Block MAC', 'حظر'), style: const TextStyle(color: Colors.red)),
+                    onPressed: () {
+                      Navigator.pop(ctx);
+                      final ssid = snap.ssids.firstWhere(
+                        (s) => s.alias == d.interfaceAlias,
+                        orElse: () => snap.ssids.first,
+                      );
+                      provider.blockDeviceMac(
+                        ssidInstId: ssid.instId,
+                        macAddress: d.macAddress,
+                        deviceName: label,
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -1463,6 +1589,33 @@ class _SecurityAndSystemTab extends StatelessWidget {
                       label: Text(provider.isArabic ? 'العربية (Switch to EN)' : 'English (التبديل للعربية)'),
                     ),
                   ],
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tr('Background Stranger Alert (15m)', 'مراقبة الغرباء بالخلفية (كل 15 د)')),
+                  subtitle: Text(
+                    tr(
+                      'Check connected devices periodically and notify on new devices',
+                      'فحص الأجهزة المتصلة دورياً وإرسال إشعار عند دخول جهاز غريب',
+                    ),
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  value: provider.bgMonitorEnabled,
+                  onChanged: (val) async {
+                    final ok = await provider.toggleBackgroundMonitor(val);
+                    if (!ok && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            tr(
+                              'Please sign in with "Save Password / Fingerprint" enabled first.',
+                              'يرجى تسجيل الدخول مع حفظ الباسورد / البصمة أولاً لتفعيل المراقبة.',
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                  },
                 ),
               ],
             ),
