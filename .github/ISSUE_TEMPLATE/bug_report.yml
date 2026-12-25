@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug or firmware compatibility issue on ZTE H188A
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: isp
+    attributes:
+      label: ISP & Router Software Version
+      description: e.g. WE / Orange / Vodafone / Etisalat — SoftwareVer (do NOT include your serial number or password)
+      placeholder: "WE - V2.1.1P1_EGO"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open tab ...
+        2. Tap ...
+        3. See error ...
+    validations:
+      required: false

@@ -1,0 +1,12 @@
+name: Feature Request
+description: Suggest a new feature or router control for NetOps H188A
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe the feature
+      description: What would you like to see added?
+    validations:
+      required: true
