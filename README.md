@@ -75,8 +75,8 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 ## 📥 Download & Install (Android APK) | طريقة التحميل والتثبيت
 
 ### 🇬🇧 English Instructions
-1. Tap **[Download Latest APK](https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk)** (always points to the newest release) or visit the **[Official Website](https://eslam.is-a.dev/zte-router-manager/)**.
-2. Open the downloaded `.apk` file — if prompted, allow **"Install unknown apps"** for your browser/file manager.
+1. Click **[Download Latest APK](https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk)** (direct download — always grabs the newest `app-release.apk` automatically) or visit the **[Official Website](https://eslam.is-a.dev/zte-router-manager/)**.
+2. Open the downloaded `.apk` file on your Android phone — if prompted, allow **"Install unknown apps"** for your browser/file manager.
 4. Connect to your **ZTE H188A** Wi-Fi network, open **NetOps H188A**, and sign in with:
    - **Router IP:** `192.168.1.1`
    - **Username:** `user`
@@ -84,7 +84,7 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
    - *(Optional)* Enable **"Save password in Keystore & use Fingerprint"** for instant fingerprint sign-in.
 
 ### 🇪🇬 خطوات التحميل والتثبيت على أندرويد (بالعربي)
-1. اضغط مباشرة على **[تحميل أحدث نسخة APK](https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk)** (الرابط يحدّث تلقائياً لأعلى إصدار) أو افتح **[الموقع الرسمي](https://eslam.is-a.dev/zte-router-manager/)**.
+1. اضغط مباشرة على **[تحميل أحدث نسخة APK مباشرة](https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk)** (يبدأ تحميل ملف `app-release.apk` لأعلى إصدار فوراً بدون خطوات إضافية) أو افتح **[الموقع الرسمي](https://eslam.is-a.dev/zte-router-manager/)**.
 2. افتح الملف بعد التحميل لتثبيته — وإذا طلب أندرويد الصلاحية، فعّل **"التثبيت من مصادر غير معروفة / Install unknown apps"**.
 4. تأكد من اتصالك بشبكة واي فاي الراوتر، وافتح تطبيق **NetOps H188A** وسجّل الدخول بـ:
    - **عنوان الراوتر:** `192.168.1.1`
