@@ -138,7 +138,7 @@ class _WifiRadarWidgetState extends State<WifiRadarWidget>
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        '${widget.devices.length} LIVE',
+                        '${widget.devices.where((d) => d.isOnline).length}/${widget.devices.length} LIVE',
                         style: const TextStyle(
                           color: Colors.tealAccent,
                           fontSize: 11,
@@ -186,14 +186,15 @@ class _WifiRadarWidgetState extends State<WifiRadarWidget>
               ),
             ),
             const SizedBox(height: 8),
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            const Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12,
+              runSpacing: 6,
               children: [
                 _LegendDot(color: Colors.cyanAccent, label: '5 GHz'),
-                SizedBox(width: 16),
                 _LegendDot(color: Colors.tealAccent, label: '2.4 GHz'),
-                SizedBox(width: 16),
-                _LegendDot(color: Colors.amberAccent, label: 'New / Stranger'),
+                _LegendDot(color: Colors.amberAccent, label: 'Stranger'),
+                _LegendDot(color: Color(0xFF94A3B8), label: 'Offline'),
               ],
             ),
           ],
@@ -300,23 +301,33 @@ class _RadarPainter extends CustomPainter {
       final pt = positions[i];
 
       final stranger = isStranger(d);
-      final dotColor = stranger
-          ? Colors.amberAccent
-          : (is5g ? Colors.cyanAccent : Colors.tealAccent);
+      final dotColor = !d.isOnline
+          ? const Color(0xFF94A3B8)
+          : stranger
+              ? Colors.amberAccent
+              : (is5g ? Colors.cyanAccent : Colors.tealAccent);
 
       canvas.drawCircle(
         pt,
         9,
-        Paint()..color = dotColor.withValues(alpha: 0.24),
+        Paint()..color = dotColor.withValues(alpha: d.isOnline ? 0.24 : 0.12),
       );
-      canvas.drawCircle(pt, 4.5, Paint()..color = dotColor);
+      canvas.drawCircle(
+        pt,
+        4.5,
+        Paint()..color = d.isOnline ? dotColor : dotColor.withValues(alpha: 0.55),
+      );
 
       final label = nameResolver(d);
       final shortLabel = label.length > 12 ? '${label.substring(0, 11)}…' : label;
       final tp = TextPainter(
         text: TextSpan(
           text: shortLabel,
-          style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w500),
+          style: TextStyle(
+            color: d.isOnline ? Colors.white : Colors.white54,
+            fontSize: 10,
+            fontWeight: FontWeight.w500,
+          ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

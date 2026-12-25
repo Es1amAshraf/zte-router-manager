@@ -149,6 +149,7 @@ class ConnectedDevice {
   final String ipv6Address;
   final String interfaceAlias;
   final String leaseTime;
+  final bool isOnline;
 
   const ConnectedDevice({
     required this.hostName,
@@ -157,6 +158,7 @@ class ConnectedDevice {
     this.ipv6Address = '',
     required this.interfaceAlias,
     this.leaseTime = '-',
+    this.isOnline = true,
   });
 }
 

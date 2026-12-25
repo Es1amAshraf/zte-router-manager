@@ -349,20 +349,8 @@ class ZteRouterClient {
       dnsServer2: dhcpMap['DNSServer2'] ?? '0.0.0.0',
     );
 
-    final devices = <ConnectedDevice>[];
-    for (final h in dhcpHosts['OBJ_DHCPHOSTINFO_ID'] ?? const <Map<String, String>>[]) {
-      devices.add(
-        ConnectedDevice(
-          hostName: (h['OBJ_DHCPHOSTINFO_ID.HostName'] ?? '').isEmpty
-              ? 'Unknown Device'
-              : h['OBJ_DHCPHOSTINFO_ID.HostName']!,
-          ipAddress: h['OBJ_DHCPHOSTINFO_ID.IPAddr'] ?? '-',
-          macAddress: h['OBJ_DHCPHOSTINFO_ID.MACAddr'] ?? '-',
-          interfaceAlias: h['OBJ_DHCPHOSTINFO_ID.PhyPortName'] ?? '-',
-          leaseTime: h['OBJ_DHCPHOSTINFO_ID.ExpiredTime'] ?? '-',
-        ),
-      );
-    }
+    final rawDhcpHosts =
+        dhcpHosts['OBJ_DHCPHOSTINFO_ID'] ?? const <Map<String, String>>[];
 
     final staticBindings = <DhcpStaticBinding>[];
     for (final b in dhcpStatic['OBJ_DHCPSTATICRULE_ID'] ?? const <Map<String, String>>[]) {
@@ -478,6 +466,40 @@ class ZteRouterClient {
         ),
       );
     }
+
+    final onlineArpMacs = arpEntries
+        .map((a) => a.macAddress.trim().toLowerCase())
+        .where((m) => m.isNotEmpty && m != '-')
+        .toSet();
+
+    final devices = <ConnectedDevice>[];
+    for (final h in rawDhcpHosts) {
+      final mac = h['OBJ_DHCPHOSTINFO_ID.MACAddr'] ?? '-';
+      final activeFlag = h['OBJ_DHCPHOSTINFO_ID.Active'];
+      final bool isOnline = activeFlag == '1'
+          ? true
+          : (activeFlag == '0'
+              ? false
+              : (onlineArpMacs.isEmpty
+                  ? true
+                  : onlineArpMacs.contains(mac.trim().toLowerCase())));
+      devices.add(
+        ConnectedDevice(
+          hostName: (h['OBJ_DHCPHOSTINFO_ID.HostName'] ?? '').isEmpty
+              ? 'Unknown Device'
+              : h['OBJ_DHCPHOSTINFO_ID.HostName']!,
+          ipAddress: h['OBJ_DHCPHOSTINFO_ID.IPAddr'] ?? '-',
+          macAddress: mac,
+          interfaceAlias: h['OBJ_DHCPHOSTINFO_ID.PhyPortName'] ?? '-',
+          leaseTime: h['OBJ_DHCPHOSTINFO_ID.ExpiredTime'] ?? '-',
+          isOnline: isOnline,
+        ),
+      );
+    }
+    devices.sort((a, b) {
+      if (a.isOnline == b.isOnline) return 0;
+      return a.isOnline ? -1 : 1;
+    });
 
     final routeData = await openViewAndFetch('routeIpv4', 'route_routetableipv4_lua.lua');
     var wanGw = '-';

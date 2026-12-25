@@ -1001,9 +1001,38 @@ class _WifiAndDevicesTab extends StatelessWidget {
               child: ListTile(
                 leading: Icon(
                   isStranger ? Icons.new_releases : Icons.devices,
-                  color: isStranger ? Colors.orange : null,
+                  color: !d.isOnline
+                      ? Colors.grey
+                      : (isStranger ? Colors.orange : Colors.teal),
                 ),
-                title: Text(isStranger ? '$label (${tr('New!', 'جهاز جديد!')})' : label),
+                title: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        isStranger ? '$label (${tr('New!', 'جهاز جديد!')})' : label,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: d.isOnline
+                            ? Colors.teal.withValues(alpha: 0.14)
+                            : Colors.grey.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        d.isOnline ? tr('Online', 'أونلاين') : tr('Offline', 'أوفلاين'),
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: d.isOnline ? Colors.teal : Colors.grey,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
                 subtitle: Text('${d.ipAddress} • ${d.macAddress}\n${d.interfaceAlias} • ${tr('Lease', 'الإيجار')}: ${d.leaseTime}'),
                 isThreeLine: true,
                 trailing: PopupMenuButton<String>(
@@ -1096,12 +1125,13 @@ class _WifiAndDevicesTab extends StatelessWidget {
                           style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         Text(
-                          isStranger
-                              ? tr('New / Stranger Device', 'جهاز جديد / غريب')
-                              : (is5g ? '5 GHz • ${d.interfaceAlias}' : '2.4 GHz • ${d.interfaceAlias}'),
+                          '${d.isOnline ? tr('Online', 'أونلاين') : tr('Offline', 'أوفلاين')} • ${isStranger ? tr('New / Stranger Device', 'جهاز جديد / غريب') : (is5g ? '5 GHz • ${d.interfaceAlias}' : '2.4 GHz • ${d.interfaceAlias}')}',
                           style: TextStyle(
-                            color: isStranger ? Colors.orange : Theme.of(ctx).textTheme.bodySmall?.color,
+                            color: !d.isOnline
+                                ? Colors.grey
+                                : (isStranger ? Colors.orange : Colors.teal),
                             fontSize: 12,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ],
