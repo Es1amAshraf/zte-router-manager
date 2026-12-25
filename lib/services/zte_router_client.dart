@@ -638,12 +638,16 @@ class ZteRouterClient {
   }) async {
     await setWlanAclPolicy(ssidInstId, 'Ban');
     await _get('/?_type=menuView&_tag=wlanAdvanced&Menu3Location=0');
+    final cleanedName = deviceName.replaceAll(RegExp(r'[^a-zA-Z0-9_\-]'), '_').trim();
+    final safeName = cleanedName.isEmpty
+        ? 'BlockedDevice'
+        : (cleanedName.length > 24 ? cleanedName.substring(0, 24) : cleanedName);
     final res = await _postForm('/?_type=menuData&_tag=wlan_macfilterrule_m.lua', {
       'IF_ACTION': 'Apply',
       'OBJ_ACLCFG_ID._OBJ_InstID': '-1',
       'OBJ_ACLCFG_ID.Interface': ssidInstId,
-      'OBJ_ACLCFG_ID.MACAddress': macAddress,
-      'OBJ_ACLCFG_ID.Name': deviceName,
+      'OBJ_ACLCFG_ID.MACAddress': macAddress.trim().toUpperCase(),
+      'OBJ_ACLCFG_ID.Name': safeName,
       '_sessionTOKEN': _sessionToken,
     });
     ZteXmlParser.parseObjects(res);

@@ -1044,15 +1044,7 @@ class _WifiAndDevicesTab extends StatelessWidget {
                     } else if (action == 'pin') {
                       provider.addStaticDhcpBinding(macAddress: d.macAddress, ipAddress: d.ipAddress);
                     } else if (action == 'block') {
-                      final ssid = snap.ssids.firstWhere(
-                        (s) => s.alias == d.interfaceAlias,
-                        orElse: () => snap.ssids.first,
-                      );
-                      provider.blockDeviceMac(
-                        ssidInstId: ssid.instId,
-                        macAddress: d.macAddress,
-                        deviceName: label,
-                      );
+                      _blockDeviceWithFeedback(context, provider, d, label);
                     }
                   },
                   itemBuilder: (_) => [
@@ -1193,21 +1185,49 @@ class _WifiAndDevicesTab extends StatelessWidget {
                     label: Text(tr('Block MAC', 'حظر'), style: const TextStyle(color: Colors.red)),
                     onPressed: () {
                       Navigator.pop(ctx);
-                      final ssid = snap.ssids.firstWhere(
-                        (s) => s.alias == d.interfaceAlias,
-                        orElse: () => snap.ssids.first,
-                      );
-                      provider.blockDeviceMac(
-                        ssidInstId: ssid.instId,
-                        macAddress: d.macAddress,
-                        deviceName: label,
-                      );
+                      _blockDeviceWithFeedback(context, provider, d, label);
                     },
                   ),
                 ],
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _blockDeviceWithFeedback(
+    BuildContext context,
+    RouterProvider provider,
+    ConnectedDevice d,
+    String label,
+  ) async {
+    final tr = provider.tr;
+    if (snap.ssids.isEmpty) return;
+    final rawAlias = d.interfaceAlias.split(':').first.trim().toLowerCase();
+    final ssid = snap.ssids.firstWhere(
+      (s) =>
+          s.alias.trim().toLowerCase() == rawAlias ||
+          s.instId.trim().toLowerCase() == rawAlias,
+      orElse: () => snap.ssids.first,
+    );
+    await provider.blockDeviceMac(
+      ssidInstId: ssid.instId,
+      macAddress: d.macAddress,
+      deviceName: label,
+    );
+    if (!context.mounted) return;
+    final err = provider.errorMessage;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          err != null && err.isNotEmpty
+              ? err
+              : tr(
+                  'Blocked $label on ${ssid.essid}',
+                  'تم حظر $label على شبكة ${ssid.essid}',
+                ),
         ),
       ),
     );

@@ -2,6 +2,11 @@
 
 All notable changes to **NetOps H188A** are documented in this file.
 
+## [1.4.1] - 2026-12-25
+
+### Fixed
+- **Wi-Fi MAC Block (`OBJ_ACLCFG_ID`)**: Fixed SSID matching when device `interfaceAlias` includes RSSI suffixes (e.g. `SSID6:62`), sanitized ACL rule names (`[a-zA-Z0-9_-]`), uppercased MAC addresses, and added SnackBar feedback on block/error.
+
 ## [1.4.0] - 2026-12-25
 
 ### Added
