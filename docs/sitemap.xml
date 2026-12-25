@@ -3,12 +3,20 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://eslam.is-a.dev/zte-router-manager/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://eslam.is-a.dev/zte-router-manager/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eslam.is-a.dev/zte-router-manager/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eslam.is-a.dev/zte-router-manager/" />
   </url>
   <url>
     <loc>https://eslam.is-a.dev/zte-router-manager/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://eslam.is-a.dev/zte-router-manager/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://eslam.is-a.dev/zte-router-manager/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eslam.is-a.dev/zte-router-manager/" />
   </url>
 </urlset>

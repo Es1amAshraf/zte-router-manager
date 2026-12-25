@@ -1,0 +1,20 @@
+# NetOps H188A
+
+> Open-source cyber-grade Android app (Flutter/Dart) for managing **ZTE ZXHN H188A** VDSL2 routers in Egypt (**WE / Telecom Egypt, Orange, Vodafone, Etisalat**) using the standard `user` web account—no root or ISP admin required.
+
+## Official Links
+- Arabic Homepage (Default): https://eslam.is-a.dev/zte-router-manager/
+- English Homepage: https://eslam.is-a.dev/zte-router-manager/en/
+- Direct Latest APK Download: https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk
+- GitHub Repository (MIT): https://github.com/Es1amAshraf/zte-router-manager
+- Privacy Policy: https://github.com/Es1amAshraf/zte-router-manager/blob/main/PRIVACY.md
+- Security Policy: https://github.com/Es1amAshraf/zte-router-manager/blob/main/SECURITY.md
+- Author Portfolio: https://eslam.is-a.dev
+
+## Key Capabilities
+- **1-Tap Public IP Renewal (`Renew IP`)**: Executes `PPPALWAYSONDISCONNECT` / `PPPALWAYSONCONNECT` on `VDSL WAN Interface` without rebooting the router.
+- **Live 360° Wi-Fi & Device Radar**: Real-time visualization of 2.4 GHz and 5 GHz clients with stranger device alerts.
+- **VDSL2 Diagnostics & Network Tools**: SNR Margin, Line Attenuation, CRC/FEC error analysis, Gateway/Internet/DNS probe, plus interactive Ping and Traceroute tools.
+- **Monthly Data Usage Tracker**: Cumulative GB counter from hardware WLAN (`OBJ_WLANCONFIGDRV_ID`) and LAN byte counters, resilient to router reboots.
+- **Full Router Controls**: Wi-Fi SSID/password/channel/power, Band Steering & Roaming RSSI (`2.4G/5G`), Wi-Fi QR Code, MAC Block/Unblock (`OBJ_ACLCFG_ID` / `Ban`), Static DHCP IP pinning, Port 4 `LAN4/WAN` mode switcher, VDSL2 advanced config (`SRA`, `BitSwap`, `G.INP`, `Vectoring`, `SOS`), Firewall, DMZ, Port Forwarding, URL Filter, Parental Controls, DDNS, USB/FTP Server, and SNTP Clock/NTP.
+- **Security & UX**: Android Keystore biometric fingerprint login, bilingual EN/AR UI, and System-aware Light/Dark theme.
