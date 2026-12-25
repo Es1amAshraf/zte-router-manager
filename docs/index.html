@@ -1,23 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetOps H188A — ZTE Router Manager &amp; VDSL2 Diagnostics</title>
-  <meta name="description" content="Cyber-grade Android app for ZTE ZXHN H188A routers in Egypt (WE, Orange, Vodafone, Etisalat). Renew IP in 1 tap, live 360° Wi-Fi radar, VDSL2 diagnostics &amp; monthly usage." />
+  <title>NetOps H188A — تطبيق إدارة راوتر ZTE H188A في مصر (WE / Orange / Vodafone / Etisalat)</title>
+  <meta name="description" content="تطبيق أندرويد مجاني ومفتوح المصدر لإدارة راوتر ZTE ZXHN H188A في مصر بدون صلاحيات أدمن. تغيير الـ IP بضغطة زر بدون رسترة، رادار الواي فاي الحي، حظر الأجهزة، قياس استهلاك الباقة الشهري، وفحص أعطال VDSL2." />
+  <meta name="keywords" content="راوتر ZTE H188A, تطبيق راوتر WE, تغيير IP راوتر WE بدون رسترة, راوتر اورانج H188A, راوتر فودافون H188A, فحص خط VDSL2, حظر اجهزة الواي فاي, NetOps H188A" />
+  <link rel="canonical" href="https://eslam.is-a.dev/zte-router-manager/" />
+  <link rel="alternate" hreflang="ar" href="https://eslam.is-a.dev/zte-router-manager/" />
+  <link rel="alternate" hreflang="en" href="https://eslam.is-a.dev/zte-router-manager/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://eslam.is-a.dev/zte-router-manager/" />
   <link rel="icon" href="assets/app_icon.png" type="image/png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NetOps H188A",
+    "operatingSystem": "Android",
+    "applicationCategory": "UtilitiesApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" },
+    "downloadUrl": "https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk",
+    "author": { "@type": "Person", "name": "Eslam Ashraf", "url": "https://eslam.is-a.dev" }
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            obsidian: '#070C0E',
-            panel: '#0E171B',
-            edge: '#173038',
-            neon: '#00E5A3',
-            cyanx: '#22D3EE',
-          }
+          colors: { obsidian: '#070C0E', panel: '#0E171B', edge: '#173038', neon: '#00E5A3', cyanx: '#22D3EE' }
         }
       }
     }
@@ -30,197 +41,140 @@
                         linear-gradient(to bottom, rgba(0,229,163,0.04) 1px, transparent 1px);
       background-size: 40px 40px;
     }
-    .ar { display: none; }
-    body.rtl { direction: rtl; }
-    body.rtl .en { display: none; }
-    body.rtl .ar { display: block; }
-    body.rtl span.ar, body.rtl a.ar { display: inline-flex; }
   </style>
 </head>
 <body class="bg-obsidian text-slate-100 antialiased cyber-grid selection:bg-neon selection:text-obsidian">
 
-  <!-- FIXED GLASS NAVBAR -->
   <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-edge">
     <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 font-bold text-lg tracking-tight">
         <img src="assets/app_icon.png" alt="NetOps H188A" class="w-9 h-9 rounded-xl shadow-lg shadow-neon/20" />
         <span>NetOps <span class="text-neon">H188A</span></span>
       </a>
-
       <nav class="hidden md:flex items-center gap-7 text-sm text-slate-400">
-        <a href="#features" class="hover:text-neon transition"><span class="en">Features</span><span class="ar">المميزات</span></a>
-        <a href="#screens" class="hover:text-neon transition"><span class="en">Screenshots</span><span class="ar">الصور</span></a>
-        <a href="#security" class="hover:text-neon transition"><span class="en">Security</span><span class="ar">الأمان</span></a>
-        <a href="#install" class="hover:text-neon transition"><span class="en">Install</span><span class="ar">التثبيت</span></a>
+        <a href="#features" class="hover:text-neon transition">المميزات</a>
+        <a href="#screens" class="hover:text-neon transition">الصور</a>
+        <a href="#install" class="hover:text-neon transition">التثبيت</a>
       </nav>
-
       <div class="flex items-center gap-2.5">
-        <button onclick="document.body.classList.toggle('rtl')" class="px-3 py-1.5 rounded-lg border border-edge text-xs font-semibold text-neon hover:bg-panel transition">
-          EN / عربي
-        </button>
-        <a href="https://github.com/Es1amAshraf/zte-router-manager" target="_blank" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-lg bg-panel border border-edge text-xs font-semibold hover:border-neon/60 transition">
-          GitHub
-        </a>
-        <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-neon to-cyanx text-obsidian text-xs font-extrabold shadow-lg shadow-neon/25">
-          <span class="en">⬇ APK</span><span class="ar">⬇ تحميل</span>
-        </a>
+        <a href="en/" class="px-3 py-1.5 rounded-lg border border-edge text-xs font-semibold text-neon hover:bg-panel transition">English</a>
+        <a href="https://github.com/Es1amAshraf/zte-router-manager" target="_blank" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-lg bg-panel border border-edge text-xs font-semibold hover:border-neon/60 transition">GitHub</a>
+        <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-neon to-cyanx text-obsidian text-xs font-extrabold shadow-lg shadow-neon/25">⬇ تحميل</a>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
   <section class="pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
     <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-neon/10 blur-[130px] rounded-full pointer-events-none"></div>
-
     <div class="max-w-7xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
       <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neon/10 border border-neon/30 text-neon text-xs font-bold tracking-wider">
           <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
           <span>WE · ORANGE · VODAFONE · ETISALAT EGYPT</span>
         </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight en">
-          Command Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon to-cyanx">ZTE H188A</span> Like a Pro.
-        </h1>
-        <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight ar">
+        <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
           تحكم في راوتر <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon to-cyanx">ZTE H188A</span> باحترافية كاملة.
         </h1>
-
-        <p class="text-slate-400 text-lg max-w-2xl mx-auto lg:mx-0 en">
-          Ditch clunky desktop router pages. Renew your Public IP in 1 tap without rebooting, scan devices on a live 360° cyber radar, diagnose VDSL2 copper faults, and track monthly GB usage—built specifically for Egyptian home internet users.
+        <p class="text-slate-400 text-lg max-w-2xl mx-auto lg:mx-0">
+          تطبيق أندرويد مفتوح المصدر مصمم خصيصاً للمصريين أصحاب راوتر ZTE H188A (بحساب <code>user</code> العادي بدون صلاحيات أدمن). غيّر الـ Public IP بضغطة زر بدون رسترة، راقب الأجهزة على رادار حي 360°، افحص أعطال خط الـ VDSL2، واحسب استهلاكك الشهري بدقة.
         </p>
-        <p class="text-slate-400 text-lg max-w-2xl mx-auto lg:mx-0 ar">
-          تطبيق أندرويد مفتوح المصدر مصمم خصيصاً لمستخدمي راوتر ZTE H188A في مصر. غيّر الـ Public IP بضغطة زر بدون رسترة، راقب الأجهزة على رادار حي 360°، افحص أعطال خط الـ VDSL2، واحسب استهلاكك الشهري بدقة.
-        </p>
-
         <div class="flex flex-wrap gap-3.5 justify-center lg:justify-start pt-2">
           <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-neon to-cyanx text-obsidian font-extrabold text-base shadow-xl shadow-neon/25 hover:opacity-95 transition">
-            <span class="en">⬇ Download Latest APK (Direct)</span>
-            <span class="ar">⬇ تحميل أحدث نسخة APK مباشرة</span>
+            ⬇ تحميل أحدث نسخة APK مباشرة
           </a>
           <a href="https://github.com/Es1amAshraf/zte-router-manager" target="_blank" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-panel border border-edge text-slate-100 font-semibold hover:border-neon/60 transition">
-            <span class="en">Source on GitHub ↗</span>
-            <span class="ar">الكود على GitHub ↗</span>
+            الكود على GitHub ↗
           </a>
         </div>
-        <p class="text-xs text-slate-500 font-mono">MIT Open Source · Android 8.0+ · Zero Telemetry · Direct Link Auto-Updates to Latest Release</p>
+        <p class="text-xs text-slate-500 font-mono">مفتوح المصدر MIT · يعمل على الشبكة المحلية فقط · رابط التحميل يحدّث تلقائياً لأحدث إصدار</p>
       </div>
-
-      <!-- FLOATING PHONE PREVIEW -->
       <div class="lg:col-span-5 flex justify-center">
         <div class="relative w-64 sm:w-72 animate-float">
           <div class="absolute -inset-3 bg-gradient-to-tr from-neon/25 to-cyanx/20 blur-2xl rounded-3xl"></div>
-          <img src="assets/radar.jpg" alt="NetOps H188A Live Radar" class="relative rounded-[28px] border-2 border-edge shadow-2xl" />
+          <img src="assets/radar.jpg" alt="رادار الشبكة والأجهزة الحي NetOps H188A" class="relative rounded-[28px] border-2 border-edge shadow-2xl" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3-SCREEN SHOWCASE -->
   <section id="screens" class="py-16 border-t border-edge/60">
     <div class="max-w-7xl mx-auto px-5">
       <div class="text-center mb-12">
         <span class="text-xs font-mono text-neon uppercase tracking-widest">01 // INTERFACE</span>
-        <h2 class="text-3xl font-bold mt-2 en">Built for Speed &amp; Clarity</h2>
-        <h2 class="text-3xl font-bold mt-2 ar">واجهة سريعة وواضحة للموبايل</h2>
+        <h2 class="text-3xl font-bold mt-2">واجهة سريعة وواضحة للموبايل</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
         <div class="bg-panel border border-edge rounded-2xl p-4 text-center space-y-3">
-          <img src="assets/home.jpg" alt="Home Dashboard" class="rounded-xl w-full border border-edge" />
-          <div class="font-semibold text-neon en">Telemetry &amp; Monthly Quota</div>
-          <div class="font-semibold text-neon ar">السرعة والباقة الشهرية</div>
+          <img src="assets/home.jpg" alt="الشاشة الرئيسية والسرعة والباقة" class="rounded-xl w-full border border-edge" />
+          <div class="font-semibold text-neon">السرعة والباقة الشهرية</div>
         </div>
         <div class="bg-panel border border-edge rounded-2xl p-4 text-center space-y-3">
-          <img src="assets/radar.jpg" alt="Live Wi-Fi Radar" class="rounded-xl w-full border border-edge" />
-          <div class="font-semibold text-neon en">Live 360° Device Radar</div>
-          <div class="font-semibold text-neon ar">رادار الشبكة والأجهزة الحي</div>
+          <img src="assets/radar.jpg" alt="رادار الشبكة والأجهزة" class="rounded-xl w-full border border-edge" />
+          <div class="font-semibold text-neon">رادار الشبكة والأجهزة الحي</div>
         </div>
         <div class="bg-panel border border-edge rounded-2xl p-4 text-center space-y-3">
-          <img src="assets/diagnostics.jpg" alt="Diagnostics & Ping" class="rounded-xl w-full border border-edge" />
-          <div class="font-semibold text-neon en">VDSL2 Health &amp; Ping/Trace</div>
-          <div class="font-semibold text-neon ar">تشخيص الخط و Ping/Trace</div>
+          <img src="assets/diagnostics.jpg" alt="تشخيص أعطال الخط وأدوات Ping" class="rounded-xl w-full border border-edge" />
+          <div class="font-semibold text-neon">تشخيص الخط و Ping/Trace</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURES GRID -->
   <section id="features" class="py-16 border-t border-edge/60">
     <div class="max-w-7xl mx-auto px-5">
       <div class="text-center mb-12">
         <span class="text-xs font-mono text-neon uppercase tracking-widest">02 // CAPABILITIES</span>
-        <h2 class="text-3xl font-bold mt-2 en">Everything Your Stock UI Hides or Buries</h2>
-        <h2 class="text-3xl font-bold mt-2 ar">كل مميزات الراوتر في مكان واحد</h2>
+        <h2 class="text-3xl font-bold mt-2">كل مميزات الراوتر في مكان واحد</h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="bg-panel border border-edge rounded-2xl p-6 space-y-2">
-          <h3 class="text-neon font-bold text-lg en">⚡ 1-Tap Public IP Renewal</h3>
-          <h3 class="text-neon font-bold text-lg ar">⚡ رسترة الـ IP بضغطة زر</h3>
-          <p class="text-sm text-slate-400 en">Triggers PPPALWAYSONDISCONNECT &amp; PPPALWAYSONCONNECT on VDSL WAN to get a fresh IP in seconds without rebooting.</p>
-          <p class="text-sm text-slate-400 ar">يفصل ويعيد توصيل الـ VDSL PPPoE خلال ثوانٍ لتغيير الـ IP بدون إعادة تشغيل الراوتر.</p>
+          <h3 class="text-neon font-bold text-lg">⚡ رسترة الـ IP بضغطة زر</h3>
+          <p class="text-sm text-slate-400">يفصل ويعيد توصيل الـ VDSL PPPoE خلال ثوانٍ لتغيير الـ Public IP بدون إعادة تشغيل الراوتر بالكامل.</p>
         </div>
         <div class="bg-panel border border-edge rounded-2xl p-6 space-y-2">
-          <h3 class="text-neon font-bold text-lg en">📡 Live Radar &amp; MAC Block</h3>
-          <h3 class="text-neon font-bold text-lg ar">📡 الرادار الحي وحظر الأجهزة</h3>
-          <p class="text-sm text-slate-400 en">Spot new stranger devices immediately, assign custom nicknames, pin Static IPs, or block/unblock MACs on any SSID.</p>
-          <p class="text-sm text-slate-400 ar">تنبيه فوري للأجهزة الغريبة، تسمية الأجهزة، تثبيت IP ثابت، وحظر وفك حظر الماك.</p>
+          <h3 class="text-neon font-bold text-lg">📡 الرادار الحي وحظر الأجهزة</h3>
+          <p class="text-sm text-slate-400">تنبيه فوري عند دخول أي جهاز غريب، تسمية الأجهزة، تثبيت IP ثابت، وحظر وفك حظر الماك (MAC Block).</p>
         </div>
         <div class="bg-panel border border-edge rounded-2xl p-6 space-y-2">
-          <h3 class="text-neon font-bold text-lg en">🩺 VDSL2 Diagnostics &amp; Ping</h3>
-          <h3 class="text-neon font-bold text-lg ar">🩺 فحص الخط و Ping &amp; Traceroute</h3>
-          <p class="text-sm text-slate-400 en">Evaluates SNR, Attenuation, CRC errors, probes Gateway/DNS, and includes interactive Ping &amp; Traceroute tools.</p>
-          <p class="text-sm text-slate-400 ar">يحلل الـ SNR والتوهين والأخطاء ويضم أدوات Ping و Traceroute مدمجة.</p>
+          <h3 class="text-neon font-bold text-lg">🩺 فحص الخط و Ping &amp; Traceroute</h3>
+          <p class="text-sm text-slate-400">يحلل الـ SNR والتوهين وأخطاء CRC ويحدد سبب العطل، مع أدوات Ping و Traceroute مدمجة.</p>
         </div>
         <div class="bg-panel border border-edge rounded-2xl p-6 space-y-2">
-          <h3 class="text-neon font-bold text-lg en">📊 Monthly Data Tracker</h3>
-          <h3 class="text-neon font-bold text-lg ar">📊 حاسبة الاستهلاك الشهري</h3>
-          <p class="text-sm text-slate-400 en">Reads hardware WLAN &amp; LAN byte counters and preserves cumulative monthly GB usage even across router reboots.</p>
-          <p class="text-sm text-slate-400 ar">تحسب استهلاك الشهر التراكمي بالجيجابايت من عدادات الراوتر الحقيقية حتى مع الرسترة.</p>
+          <h3 class="text-neon font-bold text-lg">📊 حاسبة الاستهلاك الشهري</h3>
+          <p class="text-sm text-slate-400">تحسب استهلاك الشهر التراكمي بالجيجابايت من عدادات الراوتر الحقيقية حتى لو الراوتر رستر.</p>
         </div>
         <div class="bg-panel border border-edge rounded-2xl p-6 space-y-2">
-          <h3 class="text-neon font-bold text-lg en">⚙️ Port 4, DSL Config &amp; NAT</h3>
-          <h3 class="text-neon font-bold text-lg ar">⚙️ المنفذ الرابع، الخط، و NAT</h3>
-          <p class="text-sm text-slate-400 en">Switch Port 4 (LAN4/WAN), toggle SRA/BitSwap/G.INP, manage Firewall, DMZ, Port Forwarding, URL Filter, DDNS &amp; FTP.</p>
-          <p class="text-sm text-slate-400 ar">تحويل LAN4/WAN، إعدادات VDSL المتقدمة، Firewall، DMZ، فتح البورتات، حظر المواقع، وFTP.</p>
+          <h3 class="text-neon font-bold text-lg">⚙️ المنفذ الرابع، الخط، و NAT</h3>
+          <p class="text-sm text-slate-400">تحويل LAN4/WAN، إعدادات VDSL المتقدمة (SRA/BitSwap/G.INP)، Firewall، DMZ، فتح البورتات، حظر المواقع، وFTP.</p>
         </div>
         <div class="bg-panel border border-edge rounded-2xl p-6 space-y-2">
-          <h3 class="text-neon font-bold text-lg en">🔐 Fingerprint &amp; Bilingual UI</h3>
-          <h3 class="text-neon font-bold text-lg ar">🔐 البصمة واللغتين والثيم</h3>
-          <p class="text-sm text-slate-400 en">Password encrypted inside Android Keystore for 1-tap fingerprint sign-in, EN/AR UI, and System Light/Dark theme.</p>
-          <p class="text-sm text-slate-400 ar">باسورد مشفر في Android Keystore للدخول بالبصمة، واجهة عربي/إنجليزي، وثيم حسب الموبايل.</p>
+          <h3 class="text-neon font-bold text-lg">🔐 البصمة واللغتين والثيم</h3>
+          <p class="text-sm text-slate-400">باسورد مشفر في Android Keystore للدخول بالبصمة، واجهة عربي/إنجليزي، وثيم يتبع الموبايل.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECURITY & INSTALL -->
-  <section id="security" class="py-16 border-t border-edge/60">
-    <div class="max-w-4xl mx-auto px-5 space-y-8">
-      <div id="install" class="bg-panel border border-edge rounded-2xl p-8 space-y-4">
-        <h2 class="text-2xl font-bold text-neon en">Direct Download &amp; Install (Android)</h2>
-        <h2 class="text-2xl font-bold text-neon ar">التحميل المباشر والتثبيت (أندرويد)</h2>
-        <ol class="list-decimal ps-5 space-y-2 text-slate-300 en">
-          <li>Click <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk" class="text-neon underline font-semibold">Download Latest APK</a> — starts downloading <code>app-release.apk</code> immediately.</li>
-          <li>Open the file on Android and allow <em>Install unknown apps</em> if prompted.</li>
-          <li>Connect to your ZTE H188A Wi-Fi, sign in with <code>192.168.1.1</code> and <code>user</code>, and enable Fingerprint Login.</li>
-        </ol>
-        <ol class="list-decimal ps-5 space-y-2 text-slate-300 ar">
+  <section id="install" class="py-16 border-t border-edge/60">
+    <div class="max-w-4xl mx-auto px-5">
+      <div class="bg-panel border border-edge rounded-2xl p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-neon">طريقة التحميل والتثبيت (أندرويد)</h2>
+        <ol class="list-decimal ps-5 space-y-2 text-slate-300">
           <li>اضغط على <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk" class="text-neon underline font-semibold">تحميل أحدث نسخة APK مباشرة</a> — سيبدأ تحميل <code>app-release.apk</code> فوراً.</li>
-          <li>افتح الملف على موبايلك وفعّل <em>التثبيت من مصادر غير معروفة</em> إذا طُلب.</li>
-          <li>اتصل بواي فاي الراوتر وسجل الدخول بـ <code>192.168.1.1</code> و <code>user</code>، وفعّل الدخول بالبصمة.</li>
+          <li>افتح الملف على موبايلك وفعّل <em>التثبيت من مصادر غير معروفة</em> إذا طُلب منك.</li>
+          <li>اتصل بواي فاي الراوتر وسجل الدخول بـ <code>192.168.1.1</code> واسم المستخدم <code>user</code> وباسورد ظهر الراوتر، وفعّل الدخول بالبصمة.</li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="border-t border-edge bg-panel/60 py-10">
     <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-400">
-      <span>NetOps H188A · Built by <a href="https://eslam.is-a.dev" class="text-neon hover:underline">Eslam Ashraf</a> (MIT License)</span>
+      <span>NetOps H188A · تطوير <a href="https://eslam.is-a.dev" class="text-neon hover:underline">Eslam Ashraf</a> (رخصة MIT)</span>
       <div class="flex gap-5">
-        <a href="https://github.com/Es1amAshraf/zte-router-manager/blob/main/PRIVACY.md" class="hover:text-neon">Privacy Policy</a>
-        <a href="https://github.com/Es1amAshraf/zte-router-manager/blob/main/SECURITY.md" class="hover:text-neon">Security</a>
-        <a href="https://github.com/Es1amAshraf/zte-router-manager/issues/new/choose" class="hover:text-neon">Report Bug</a>
+        <a href="https://github.com/Es1amAshraf/zte-router-manager/blob/main/PRIVACY.md" class="hover:text-neon">سياسة الخصوصية</a>
+        <a href="https://github.com/Es1amAshraf/zte-router-manager/blob/main/SECURITY.md" class="hover:text-neon">الأمان</a>
+        <a href="https://github.com/Es1amAshraf/zte-router-manager/issues/new/choose" class="hover:text-neon">الإبلاغ عن خطأ</a>
       </div>
     </div>
   </footer>

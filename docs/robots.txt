@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eslam.is-a.dev/zte-router-manager/sitemap.xml
