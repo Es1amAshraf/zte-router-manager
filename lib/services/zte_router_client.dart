@@ -500,6 +500,15 @@ class ZteRouterClient {
       if (a.isOnline == b.isOnline) return 0;
       return a.isOnline ? -1 : 1;
     });
+    final blockedMacs = aclRules
+        .map((r) => r.macAddress.trim().toLowerCase())
+        .where((m) => m.isNotEmpty && m != '-')
+        .toSet();
+    if (blockedMacs.isNotEmpty) {
+      devices.removeWhere(
+        (d) => blockedMacs.contains(d.macAddress.trim().toLowerCase()),
+      );
+    }
 
     final routeData = await openViewAndFetch('routeIpv4', 'route_routetableipv4_lua.lua');
     var wanGw = '-';

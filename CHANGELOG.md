@@ -2,6 +2,11 @@
 
 All notable changes to **NetOps H188A** are documented in this file.
 
+## [1.4.3] - 2026-12-25
+
+### Improved
+- **Instant UI Sync on MAC Block**: Automatically hides any device present in `Blocked Devices` (`aclRules`) from `Connected Devices` and the Wi-Fi Radar immediately upon blocking.
+
 ## [1.4.2] - 2026-12-25
 
 ### Fixed
