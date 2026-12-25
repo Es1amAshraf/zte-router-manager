@@ -2,6 +2,11 @@
 
 All notable changes to **NetOps H188A** are documented in this file.
 
+## [1.4.2] - 2026-12-25
+
+### Fixed
+- **Wi-Fi MAC Block Policy & Rule Name**: Updated `setWlanAclPolicy` to send indexed `_InstNum`, `_InstID_i`, and `ACLPolicy_i` fields expected by ZTE's `wlan_macfilteraclpolicy_lua.lua`, and enforced the router's 1–10 character limit on `OBJ_ACLCFG_ID.Name`.
+
 ## [1.4.1] - 2026-12-25
 
 ### Fixed

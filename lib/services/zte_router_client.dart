@@ -621,13 +621,25 @@ class ZteRouterClient {
   }
 
   Future<void> setWlanAclPolicy(String ssidInstId, String policy) async {
-    await _get('/?_type=menuView&_tag=wlanAdvanced&Menu3Location=0');
-    final res = await _postForm('/?_type=menuData&_tag=wlan_macfilteraclpolicy_lua.lua', {
+    final aclData = await openViewAndFetch('wlanAdvanced', 'wlan_macfilteraclpolicy_lua.lua');
+    final instances = aclData['OBJ_WLANACL_ID'] ?? const <Map<String, String>>[];
+    final payload = <String, String>{
       'IF_ACTION': 'Apply',
-      '_InstID': ssidInstId,
-      'ACLPolicy': policy,
       '_sessionTOKEN': _sessionToken,
-    });
+    };
+    if (instances.isNotEmpty) {
+      payload['_InstNum'] = '${instances.length}';
+      for (var i = 0; i < instances.length; i++) {
+        final id = instances[i]['_InstID'] ?? '';
+        final existing = instances[i]['ACLPolicy'] ?? 'Disabled';
+        payload['_InstID_$i'] = id;
+        payload['ACLPolicy_$i'] = (id == ssidInstId) ? policy : existing;
+      }
+    } else {
+      payload['_InstID'] = ssidInstId;
+      payload['ACLPolicy'] = policy;
+    }
+    final res = await _postForm('/?_type=menuData&_tag=wlan_macfilteraclpolicy_lua.lua', payload);
     ZteXmlParser.parseObjects(res);
   }
 
@@ -638,10 +650,10 @@ class ZteRouterClient {
   }) async {
     await setWlanAclPolicy(ssidInstId, 'Ban');
     await _get('/?_type=menuView&_tag=wlanAdvanced&Menu3Location=0');
-    final cleanedName = deviceName.replaceAll(RegExp(r'[^a-zA-Z0-9_\-]'), '_').trim();
+    final cleanedName = deviceName.replaceAll(RegExp(r'[^a-zA-Z0-9_\-]'), '').trim();
     final safeName = cleanedName.isEmpty
-        ? 'BlockedDevice'
-        : (cleanedName.length > 24 ? cleanedName.substring(0, 24) : cleanedName);
+        ? 'Blocked'
+        : (cleanedName.length > 10 ? cleanedName.substring(0, 10) : cleanedName);
     final res = await _postForm('/?_type=menuData&_tag=wlan_macfilterrule_m.lua', {
       'IF_ACTION': 'Apply',
       'OBJ_ACLCFG_ID._OBJ_InstID': '-1',
