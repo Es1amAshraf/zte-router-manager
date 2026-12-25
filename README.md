@@ -1,7 +1,8 @@
 <div align="center">
   <img src="assets/icon/app_icon.png" alt="NetOps H188A Logo" width="110" />
   <h1>NetOps H188A</h1>
-  <p><strong>Cyber-grade Flutter Manager & VDSL2 Diagnostics for ZTE ZXHN H188A Routers (Egypt ISPs)</strong></p>
+  <p><strong>Cyber-grade Flutter Manager &amp; VDSL2 Diagnostics for ZTE ZXHN H188A Routers (Egypt ISPs)</strong></p>
+  <p><strong>تطبيق أندرويد متكامل لإدارة راوتر ZTE H188A وتشخيص أعطال الإنترنت في مصر</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Android%20(Flutter)-00E5A3?style=for-the-badge&logo=flutter&logoColor=white" />
@@ -17,11 +18,9 @@
 
 If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egypt)**, **Orange**, **Vodafone**, or **Etisalat**—you know how tedious the stock web UI is on mobile. **NetOps H188A** gives you a fast, cyber-styled mobile command center using your standard `user` account—no root, no firmware flashing, and no browser SSL warnings.
 
-> **بالعربي:** التطبيق مصمم خصيصاً لمستخدمي راوتر **ZTE H188A** في مصر (شركات **WE / Orange / Vodafone / Etisalat**) لتسهيل إدارة الراوتر بالكامل من الموبايل بدون تعقيدات صفحة المتصفح، مع تشخيص ذكي لأعطال الخط الأرضي وحساب الاستهلاك الشهري.
-
 ---
 
-## 📱 Screenshots
+## 📱 Screenshots | صور التطبيق
 
 <div align="center">
   <table>
@@ -40,33 +39,68 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 
 ---
 
-## ✨ Key Features
+## ✨ Key Features (English)
 
-### ⚡ One-Tap Actions & Telemetry
-- **Instant Public IP Renewal (`Renew IP`)**: Executes `PPPALWAYSONDISCONNECT` / `PPPALWAYSONCONNECT` directly on the VDSL WAN PPPoE interface—getting a fresh Public IP in seconds **without rebooting the router**.
-- **One-Tap Router Reboot** & **Port 4 Mode Switcher (`LAN4 <-> Ethernet WAN`)**.
-- **Arc Speedometer Gauges**: Live Download & Upload sync speeds plotted against your line's maximum attainable rate.
-- **Router Clock & NTP Telemetry**: Reads `CurrentLocalTime` and configured NTP servers.
+- **⚡ Instant Public IP Renewal (`Renew IP`)**: Executes `PPPALWAYSONDISCONNECT` / `PPPALWAYSONCONNECT` directly on the VDSL WAN PPPoE interface—getting a fresh Public IP in seconds **without rebooting the router**.
+- **🔄 One-Tap Reboot & Port 4 Switcher**: Reboot the router or switch Port 4 between `Ethernet WAN` and `LAN4`.
+- **📡 Animated 360° Live Wi-Fi & Device Radar**: Plots connected 5 GHz and 2.4 GHz devices and highlights **New / Stranger Devices** in real time.
+- **📶 Full Wi-Fi Control & QR Sharing**: Edit SSID names, passwords, visibility, channels, TX power, Band Steering, Roaming RSSI thresholds (`2.4G / 5G`), and generate guest **Wi-Fi QR Codes**.
+- **🚫 MAC Block / Unblock & Nicknames**: Block or unblock devices on any SSID (`WLAN ACL`), assign custom nicknames, and pin **Static DHCP IPs**.
+- **🩺 VDSL2 Line Health, Ping & Traceroute**: Analyzes `SNR Margin`, `Line Attenuation`, `CRC / FEC Errors`, runs live **Gateway / Internet / DNS** probes, plus interactive **Ping** & **Traceroute** tools and **Line Quality History**.
+- **📊 Monthly Data Usage Tracker**: Reads hardware byte counters (`OBJ_WLANCONFIGDRV_ID` + `LAN1–LAN3`) and maintains a cumulative monthly ledger across router reboots.
+- **🛡️ Security, NAT, USB & Preferences**: Firewall (`Low / Middle / High`), DoS, DMZ, Port Forwarding, URL Filter, Parental Controls, DDNS, DHCP/DNS Editor, USB/FTP Server, SNTP Clock/NTP, **Fingerprint Login** (Android Keystore), **EN/AR UI**, and **System Light/Dark Theme**.
 
-### 📡 Live Wi-Fi & Device Radar
-- **Animated 360° Cyber Radar**: Plots connected 5 GHz and 2.4 GHz devices and highlights **New / Stranger Devices** in real time.
-- **Full Wi-Fi Control**: Edit SSID names, passwords, visibility (hide/unhide), radio channels, TX power, **Band Steering**, and **Roaming RSSI sensitivity (`2.4G / 5G`)**.
-- **Wi-Fi QR Code Sharing**: Generate instant scannable QR codes for guests.
-- **MAC Block & Unblock (`WLAN ACL`)**: Block or unblock devices on any SSID, assign custom device nicknames, and pin **Static DHCP IPs**.
+---
 
-### 🩺 VDSL2 Line Health & Network Diagnostics
-- **Automatic Root-Cause Verdict**: Analyzes `SNR Margin`, `Line Attenuation`, `CRC / FEC Errors`, `Link Retrain`, and runs live **Gateway / Internet / DNS** probes to pinpoint whether an issue is Wi-Fi, copper wiring, ISP/PPPoE, or DNS.
-- **Interactive Ping & Traceroute Tools**: Run ICMP/TCP Ping and hop-by-hop Traceroute directly from the Diagnostics tab.
-- **Line Quality History & ARP Table**: Tracks `SNR` and `CRC` history over time and inspects the router's ARP table.
+## 🌟 المميزات الرئيسية (بالعربي)
 
-### 📊 Monthly Data Usage Tracker
-- Reads real hardware byte counters from Wi-Fi (`OBJ_WLANCONFIGDRV_ID`) and Ethernet LAN ports (`eth_lanstatus_lua.lua`), maintaining a **cumulative monthly ledger** even across router reboots so you can compare actual usage against your ISP quota.
+إذا كنت تستخدم راوتر **ZTE ZXHN H188A** في مصر مع أي شركة (**WE / Orange / Vodafone / Etisalat**)، فهذا التطبيق يختصر لك كل إعدادات الراوتر المعقدة في واجهة موبايل سريعة وحديثة باستخدام حساب **`user`** العادي بدون روت أو تعديل سوفتوير:
 
-### 🛡️ Security, NAT, USB & Preferences
-- **Firewall Level (`Low / Middle / High`)**, **DoS Status**, **DMZ**, **Port Forwarding**, **URL Filter**, **Parental Controls**, **DDNS**, **DHCP & DNS Editor**, and **USB Storage / FTP Server** controls.
-- **Biometric Fingerprint Login**: Stores your router password encrypted inside **Android Keystore** (`flutter_secure_storage` + `local_auth`) for instant fingerprint sign-in.
-- **Bilingual UI**: **English (default)** & **Arabic (RTL)** with instant switching.
-- **System-Aware Theme**: Follows your phone's Light/Dark theme automatically, featuring a custom **Mr. Robot-inspired Obsidian & Neon** dark mode.
+- **⚡ تغيير الـ Public IP بضغطة زر (`رسترة الـ IP`):** يفصل ويعيد توصيل واجهة `VDSL WAN PPPoE` مباشرة للحصول على IP جديد خلال ثوانٍ **بدون إعادة تشغيل الراوتر بالكامل**.
+- **🔄 رسترة الراوتر وتحويل المنفذ الرابع (`LAN4 / WAN`):** إعادة تشغيل الراوتر أو تحويل المنفذ الرابع للعمل كـ `LAN4` إضافي أو `WAN`.
+- **📡 رادار الواي فاي والأجهزة الحي (360°):** رسم تفاعلي متحرك يعرض الأجهزة المتصلة على تردد `5GHz` و `2.4GHz` وينبهك فوراً عند دخول **أي جهاز غريب جديد**.
+- **📶 تحكم كامل في الواي فاي ومشاركة QR:** تعديل اسم الشبكة والباسورد، إخفاء/إظهار الشبكة، تغيير القناة والطاقة، دمج الترددات (`Band Steering`) وحساسية التبديل (`RSSI`)، وتوليد **QR Code** لمشاركة الواي فاي مع الضيوف.
+- **🚫 حظر وفك حظر الأجهزة وتسميتها:** حظر أي جهاز من الواي فاي (`MAC Block / Unblock`)، تسمية الأجهزة بأسماء واضحة، وتثبيت IP ثابت (`Static DHCP`).
+- **🩺 تشخيص أعطال خط الـ VDSL2 وأدوات Ping & Traceroute:** تحليل تلقائي للـ `SNR` والـ `Attenuation` والـ `CRC Errors` مع فحص حي للبوابة والإنترنت والـ DNS، وأدوات **Ping** و **Traceroute** مدمجة وسجل لجودة الخط.
+- **📊 حاسبة الاستهلاك الشهري:** قراءة عدّادات الراوتر الفعلية وحساب الاستهلاك التراكمي شهرياً بالجيجابايت (حتى لو رستر الراوتر) لمقارنته بباقة الشركة.
+- **🛡️ الأمان، الـ NAT، الـ USB، والخصوصية:** مستوى الـ Firewall، حماية DoS، DMZ، Port Forwarding، حظر المواقع (`URL Filter`)، التحكم الأبوي، `DDNS`، تعديل DHCP و DNS، خادم FTP ومنفذ USB، ساعة الراوتر وخوادم الوقت، **الدخول بالبصمة** (عبر Android Keystore)، و**دعم اللغتين (EN / عربي)** والثيم التلقائي.
+
+---
+
+## 📥 Download & Install (Android APK) | طريقة التحميل والتثبيت
+
+### 🇬🇧 English Instructions
+1. Open the **[Releases](https://github.com/Es1amAshraf/zte-router-manager/releases/latest)** page on your Android phone.
+2. Under **Assets**, tap **`app-release.apk`** to download it.
+3. Open the downloaded `.apk` file — if prompted, allow **"Install unknown apps"** for your browser/file manager.
+4. Connect to your **ZTE H188A** Wi-Fi network, open **NetOps H188A**, and sign in with:
+   - **Router IP:** `192.168.1.1`
+   - **Username:** `user`
+   - **Password:** Your router's web password (printed on the sticker on the back/bottom of your router).
+   - *(Optional)* Enable **"Save password in Keystore & use Fingerprint"** for instant fingerprint sign-in.
+
+### 🇪🇬 خطوات التحميل والتثبيت على أندرويد (بالعربي)
+1. افتح صفحة **[Releases](https://github.com/Es1amAshraf/zte-router-manager/releases/latest)** من موبايلك.
+2. في قسم **Assets** بالأسفل، اضغط على ملف **`app-release.apk`** لتحميله.
+3. افتح الملف بعد التحميل لتثبيته — وإذا طلب أندرويد الصلاحية، فعّل **"التثبيت من مصادر غير معروفة / Install unknown apps"**.
+4. تأكد من اتصالك بشبكة واي فاي الراوتر، وافتح تطبيق **NetOps H188A** وسجّل الدخول بـ:
+   - **عنوان الراوتر:** `192.168.1.1`
+   - **اسم المستخدم:** `user`
+   - **كلمة المرور:** كلمة مرور صفحة الراوتر (الموجودة على الملصق خلف/أسفل الراوتر).
+   - *(اختياري)* فعّل خيار **"حفظ كلمة المرور والدخول بالبصمة"** للدخول بالبصمة مباشرة من المرة القادمة.
+
+---
+
+## 🛠️ Build from Source
+
+```bash
+git clone https://github.com/Es1amAshraf/zte-router-manager.git
+cd zte-router-manager
+flutter create --platforms=android .
+flutter pub get
+flutter test
+flutter run
+```
 
 ---
 
@@ -86,34 +120,6 @@ lib/
 
 ---
 
-## 📥 Download & Install (Android APK)
-
-### Option 1: Direct APK Install (Recommended for Users)
-1. Open the **[Releases](https://github.com/Es1amAshraf/zte-router-manager/releases/latest)** page on your Android phone.
-2. Under **Assets**, tap **`app-release.apk`** to download it.
-3. Open the downloaded `.apk` file — if prompted, allow **"Install unknown apps"** for your browser/file manager.
-4. Connect to your **ZTE H188A** Wi-Fi network, open **NetOps H188A**, and sign in with:
-   - **Router IP:** `192.168.1.1`
-   - **Username:** `user`
-   - **Password:** Your router's web password (printed on the sticker on the back/bottom of your router).
-   - *(Optional)* Check **"Save password in Keystore & use Fingerprint"** to sign in with your fingerprint next time.
-
-> **طريقة التحميل والتثبيت على الأندرويد (بالعربي):**
-> 1. افتح صفحة **[Releases](https://github.com/Es1amAshraf/zte-router-manager/releases/latest)** من موبايلك واضغط على ملف **`app-release.apk`** لتحميله.
-> 2. افتح الملف لتثبيته (وإذا طلب النظام الصلاحية، فعّل **"التثبيت من مصادر غير معروفة / Install unknown apps"**).
-> 3. تأكد من اتصالك بشبكة واي فاي الراوتر، وافتح تطبيق **NetOps H188A** وسجل الدخول بـ `192.168.1.1` واسم المستخدم `user` وكلمة المرور الموجودة على ظهر الراوتر (ويمكنك تفعيل **الدخول بالبصمة** من أول مرة).
-
-### Option 2: Build from Source
-```bash
-git clone https://github.com/Es1amAshraf/zte-router-manager.git
-cd zte-router-manager
-flutter create --platforms=android .
-flutter pub get
-flutter test
-flutter run
-```
-
----
-
-## ⚠️ Disclaimer
+## ⚠️ Disclaimer | إخلاء مسؤولية
 This project is an independent, unofficial client built for personal router administration on local networks (`192.168.1.1`). It operates strictly within the permissions of the standard `user` web interface and does not bypass ISP restrictions.
+هذا المشروع تطبيق مستقل وغير رسمي لإدارة الراوتر الشخصي على الشبكة المحلية (`192.168.1.1`)، ويعمل فقط ضمن صلاحيات حساب `user` العادي دون تجاوز أي قيود من مزود الخدمة.
