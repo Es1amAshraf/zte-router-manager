@@ -48,7 +48,8 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 
 - **⚡ Instant Public IP Renewal (`Renew IP`)**: Executes `PPPALWAYSONDISCONNECT` / `PPPALWAYSONCONNECT` directly on the VDSL WAN PPPoE interface—getting a fresh Public IP in seconds **without rebooting the router**.
 - **🔄 One-Tap Reboot & Port 4 Switcher**: Reboot the router or switch Port 4 between `Ethernet WAN` and `LAN4`.
-- **📡 Animated 360° Live Wi-Fi & Device Radar**: Plots connected 5 GHz and 2.4 GHz devices and highlights **New / Stranger Devices** in real time.
+- **📡 Interactive 360° Live Wi-Fi Radar**: Pinch-to-zoom up to `4x`, distinguish **Online** vs **Offline** devices by color, highlight **New / Stranger Devices**, and tap any device dot to open its instant control card.
+- **🔔 Background Stranger Alerts**: Optional periodic background monitor (`WorkManager`) checks connected devices every 15 minutes and sends instant Android notifications if an unknown device joins.
 - **📶 Full Wi-Fi Control & QR Sharing**: Edit SSID names, passwords, visibility, channels, TX power, Band Steering, Roaming RSSI thresholds (`2.4G / 5G`), and generate guest **Wi-Fi QR Codes**.
 - **🚫 MAC Block / Unblock & Nicknames**: Block or unblock devices on any SSID (`WLAN ACL`), assign custom nicknames, and pin **Static DHCP IPs**.
 - **🩺 VDSL2 Line Health, Ping & Traceroute**: Analyzes `SNR Margin`, `Line Attenuation`, `CRC / FEC Errors`, runs live **Gateway / Internet / DNS** probes, plus interactive **Ping** & **Traceroute** tools and **Line Quality History**.
@@ -63,7 +64,8 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 
 - **⚡ تغيير الـ Public IP بضغطة زر (`رسترة الـ IP`):** يفصل ويعيد توصيل واجهة `VDSL WAN PPPoE` مباشرة للحصول على IP جديد خلال ثوانٍ **بدون إعادة تشغيل الراوتر بالكامل**.
 - **🔄 رسترة الراوتر وتحويل المنفذ الرابع (`LAN4 / WAN`):** إعادة تشغيل الراوتر أو تحويل المنفذ الرابع للعمل كـ `LAN4` إضافي أو `WAN`.
-- **📡 رادار الواي فاي والأجهزة الحي (360°):** رسم تفاعلي متحرك يعرض الأجهزة المتصلة على تردد `5GHz` و `2.4GHz` وينبهك فوراً عند دخول **أي جهاز غريب جديد**.
+- **📡 رادار الواي فاي والأجهزة التفاعلي (360°):** رسم تفاعلي متحرك يدعم **التكبير (Zoom حتى 4x)**، يميز بين الأجهزة **الأونلاين والأوفلاين** بالألوان، يكشف **أي جهاز غريب جديد**، ويتيح **الضغط على أي جهاز لفتح الكارت الخاص به** فوراً.
+- **🔔 مراقبة الغرباء بالخلفية وإشعارات فورية:** فحص دوري ذكي في الخلفية كل 15 دقيقة يرسل إشعار أندرويد فوري بمجرد دخول جهاز جديد غير معروف على الشبكة.
 - **📶 تحكم كامل في الواي فاي ومشاركة QR:** تعديل اسم الشبكة والباسورد، إخفاء/إظهار الشبكة، تغيير القناة والطاقة، دمج الترددات (`Band Steering`) وحساسية التبديل (`RSSI`)، وتوليد **QR Code** لمشاركة الواي فاي مع الضيوف.
 - **🚫 حظر وفك حظر الأجهزة وتسميتها:** حظر أي جهاز من الواي فاي (`MAC Block / Unblock`)، تسمية الأجهزة بأسماء واضحة، وتثبيت IP ثابت (`Static DHCP`).
 - **🩺 تشخيص أعطال خط الـ VDSL2 وأدوات Ping & Traceroute:** تحليل تلقائي للـ `SNR` والـ `Attenuation` والـ `CRC Errors` مع فحص حي للبوابة والإنترنت والـ DNS، وأدوات **Ping** و **Traceroute** مدمجة وسجل لجودة الخط.
