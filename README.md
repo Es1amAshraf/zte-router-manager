@@ -86,10 +86,22 @@ lib/
 
 ---
 
-## 📥 Download & Build
+## 📥 Download & Install (Android APK)
 
-### Option 1: Download Prebuilt APK
-Grab the latest `app-release.apk` directly from the **[Releases](../../releases)** page.
+### Option 1: Direct APK Install (Recommended for Users)
+1. Open the **[Releases](https://github.com/Es1amAshraf/zte-router-manager/releases/latest)** page on your Android phone.
+2. Under **Assets**, tap **`app-release.apk`** to download it.
+3. Open the downloaded `.apk` file — if prompted, allow **"Install unknown apps"** for your browser/file manager.
+4. Connect to your **ZTE H188A** Wi-Fi network, open **NetOps H188A**, and sign in with:
+   - **Router IP:** `192.168.1.1`
+   - **Username:** `user`
+   - **Password:** Your router's web password (printed on the sticker on the back/bottom of your router).
+   - *(Optional)* Check **"Save password in Keystore & use Fingerprint"** to sign in with your fingerprint next time.
+
+> **طريقة التحميل والتثبيت على الأندرويد (بالعربي):**
+> 1. افتح صفحة **[Releases](https://github.com/Es1amAshraf/zte-router-manager/releases/latest)** من موبايلك واضغط على ملف **`app-release.apk`** لتحميله.
+> 2. افتح الملف لتثبيته (وإذا طلب النظام الصلاحية، فعّل **"التثبيت من مصادر غير معروفة / Install unknown apps"**).
+> 3. تأكد من اتصالك بشبكة واي فاي الراوتر، وافتح تطبيق **NetOps H188A** وسجل الدخول بـ `192.168.1.1` واسم المستخدم `user` وكلمة المرور الموجودة على ظهر الراوتر (ويمكنك تفعيل **الدخول بالبصمة** من أول مرة).
 
 ### Option 2: Build from Source
 ```bash
