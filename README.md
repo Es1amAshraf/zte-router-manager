@@ -53,7 +53,7 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 - **📶 Full Wi-Fi Control & QR Sharing**: Edit SSID names, passwords, visibility, channels, TX power, Band Steering, Roaming RSSI thresholds (`2.4G / 5G`), and generate guest **Wi-Fi QR Codes**.
 - **🚫 MAC Block / Unblock & Nicknames**: Block or unblock devices on any SSID (`WLAN ACL`), assign custom nicknames, and pin **Static DHCP IPs**.
 - **🩺 VDSL2 Line Health, Ping & Traceroute**: Analyzes `SNR Margin`, `Line Attenuation`, `CRC / FEC Errors`, runs live **Gateway / Internet / DNS** probes, plus interactive **Ping** & **Traceroute** tools and **Line Quality History**.
-- **📊 Monthly Data Usage Tracker**: Reads hardware byte counters (`OBJ_WLANCONFIGDRV_ID` + `LAN1–LAN3`) and maintains a cumulative monthly ledger across router reboots.
+- **📊 Monthly Data Usage Tracker**: Reads hardware byte counters (`OBJ_WLANCONFIGDRV_ID` + `LAN1–LAN3`) across all network traffic (internet + local transfers), preserves totals across router reboots, and resets automatically at the start of each new month.
 - **🛡️ Security, NAT, USB & Preferences**: Firewall (`Low / Middle / High`), DoS, DMZ, Port Forwarding, URL Filter, Parental Controls, DDNS, DHCP/DNS Editor, USB/FTP Server, SNTP Clock/NTP, **Fingerprint Login** (Android Keystore), **EN/AR UI**, and **System Light/Dark Theme**.
 
 ---
@@ -69,7 +69,7 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 - **📶 تحكم كامل في الواي فاي ومشاركة QR:** تعديل اسم الشبكة والباسورد، إخفاء/إظهار الشبكة، تغيير القناة والطاقة، دمج الترددات (`Band Steering`) وحساسية التبديل (`RSSI`)، وتوليد **QR Code** لمشاركة الواي فاي مع الضيوف.
 - **🚫 حظر وفك حظر الأجهزة وتسميتها:** حظر أي جهاز من الواي فاي (`MAC Block / Unblock`)، تسمية الأجهزة بأسماء واضحة، وتثبيت IP ثابت (`Static DHCP`).
 - **🩺 تشخيص أعطال خط الـ VDSL2 وأدوات Ping & Traceroute:** تحليل تلقائي للـ `SNR` والـ `Attenuation` والـ `CRC Errors` مع فحص حي للبوابة والإنترنت والـ DNS، وأدوات **Ping** و **Traceroute** مدمجة وسجل لجودة الخط.
-- **📊 حاسبة الاستهلاك الشهري:** قراءة عدّادات الراوتر الفعلية وحساب الاستهلاك التراكمي شهرياً بالجيجابايت (حتى لو رستر الراوتر) لمقارنته بباقة الشركة.
+- **📊 حاسبة الاستهلاك الشهري:** قراءة عدّادات الراوتر الفعلية (`Wi-Fi + LAN`) لحساب كل الترافيك على الشبكة (الإنترنت الوارد والصادر + النقل المحلي داخل الشبكة)، مع الحفاظ على الرصيد عند رسترة الراوتر والبدء من الصفر تلقائياً مع بداية كل شهر جديد.
 - **🛡️ الأمان، الـ NAT، الـ USB، والخصوصية:** مستوى الـ Firewall، حماية DoS، DMZ، Port Forwarding، حظر المواقع (`URL Filter`)، التحكم الأبوي، `DDNS`، تعديل DHCP و DNS، خادم FTP ومنفذ USB، ساعة الراوتر وخوادم الوقت، **الدخول بالبصمة** (عبر Android Keystore)، و**دعم اللغتين (EN / عربي)** والثيم التلقائي.
 
 ---
