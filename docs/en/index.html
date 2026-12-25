@@ -39,12 +39,12 @@
     }
   </style>
 </head>
-<body class="bg-obsidian text-slate-100 antialiased cyber-grid selection:bg-neon selection:text-obsidian">
+<body class="bg-obsidian text-slate-100 antialiased cyber-grid overflow-x-hidden selection:bg-neon selection:text-obsidian">
 
-  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-md border-b border-edge">
-    <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 font-bold text-lg tracking-tight">
-        <img src="../assets/app_icon.png" alt="NetOps H188A" class="w-9 h-9 rounded-xl shadow-lg shadow-neon/20" />
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-edge">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 font-bold text-base sm:text-lg tracking-tight shrink-0">
+        <img src="../assets/app_icon.png" alt="NetOps H188A" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-lg shadow-neon/20" />
         <span>NetOps <span class="text-neon">H188A</span></span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm text-slate-400">
@@ -52,10 +52,10 @@
         <a href="#screens" class="hover:text-neon transition">Screenshots</a>
         <a href="#install" class="hover:text-neon transition">Install</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <a href="../" class="px-3 py-1.5 rounded-lg border border-edge text-xs font-semibold text-neon hover:bg-panel transition">العربية</a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../" class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-edge text-xs font-semibold text-neon hover:bg-panel transition">عربي</a>
         <a href="https://github.com/Es1amAshraf/zte-router-manager" target="_blank" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-lg bg-panel border border-edge text-xs font-semibold hover:border-neon/60 transition">GitHub</a>
-        <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-neon to-cyanx text-obsidian text-xs font-extrabold shadow-lg shadow-neon/25">⬇ APK</a>
+        <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk" class="px-3 sm:px-4 py-1.5 rounded-lg bg-gradient-to-r from-neon to-cyanx text-obsidian text-xs font-extrabold shadow-lg shadow-neon/25">⬇ APK</a>
       </div>
     </div>
   </header>
@@ -99,16 +99,16 @@
         <span class="text-xs font-mono text-neon uppercase tracking-widest">01 // INTERFACE</span>
         <h2 class="text-3xl font-bold mt-2">Built for Speed &amp; Clarity</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-        <div class="bg-panel border border-edge rounded-2xl p-4 text-center space-y-3">
+      <div class="flex md:grid md:grid-cols-3 gap-5 md:gap-8 overflow-x-auto snap-x snap-mandatory pb-4 md:pb-0 max-w-5xl mx-auto">
+        <div class="min-w-[78%] sm:min-w-[48%] md:min-w-0 snap-center bg-panel border border-edge hover:border-neon/40 transition rounded-2xl p-4 text-center space-y-3">
           <img src="../assets/home.jpg" alt="Home Dashboard" class="rounded-xl w-full border border-edge" />
           <div class="font-semibold text-neon">Telemetry &amp; Monthly Quota</div>
         </div>
-        <div class="bg-panel border border-edge rounded-2xl p-4 text-center space-y-3">
+        <div class="min-w-[78%] sm:min-w-[48%] md:min-w-0 snap-center bg-panel border border-edge hover:border-neon/40 transition rounded-2xl p-4 text-center space-y-3">
           <img src="../assets/radar.jpg" alt="Live Wi-Fi Radar" class="rounded-xl w-full border border-edge" />
           <div class="font-semibold text-neon">Live 360° Device Radar</div>
         </div>
-        <div class="bg-panel border border-edge rounded-2xl p-4 text-center space-y-3">
+        <div class="min-w-[78%] sm:min-w-[48%] md:min-w-0 snap-center bg-panel border border-edge hover:border-neon/40 transition rounded-2xl p-4 text-center space-y-3">
           <img src="../assets/diagnostics.jpg" alt="Diagnostics & Ping" class="rounded-xl w-full border border-edge" />
           <div class="font-semibold text-neon">VDSL2 Health &amp; Ping/Trace</div>
         </div>
@@ -164,7 +164,7 @@
     </div>
   </section>
 
-  <footer class="border-t border-edge bg-panel/60 py-10">
+  <footer class="border-t border-edge bg-panel/60 pt-10 pb-24 md:pb-10">
     <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-400">
       <span>NetOps H188A · Built by <a href="https://eslam.is-a.dev" class="text-neon hover:underline">Eslam Ashraf</a> (MIT License)</span>
       <div class="flex gap-5">
@@ -174,5 +174,16 @@
       </div>
     </div>
   </footer>
+
+  <!-- MOBILE STICKY DOWNLOAD BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/90 backdrop-blur-md border-t border-edge px-4 py-3 flex items-center justify-between gap-3">
+    <div class="text-xs">
+      <div class="font-bold text-slate-100">NetOps H188A</div>
+      <div class="text-slate-400">Android APK · Free</div>
+    </div>
+    <a href="https://github.com/Es1amAshraf/zte-router-manager/releases/latest/download/app-release.apk" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-neon to-cyanx text-obsidian text-xs font-extrabold shadow-lg shadow-neon/25 shrink-0">
+      ⬇ Direct APK
+    </a>
+  </div>
 </body>
 </html>
