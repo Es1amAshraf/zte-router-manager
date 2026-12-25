@@ -56,6 +56,8 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 - **📊 Monthly Data Usage Tracker**: Reads hardware byte counters (`OBJ_WLANCONFIGDRV_ID` + `LAN1–LAN3`) across all network traffic (internet + local transfers), preserves totals across router reboots, and resets automatically at the start of each new month.
 - **🛡️ Security, NAT, USB & Preferences**: Firewall (`Low / Middle / High`), DoS, DMZ, Port Forwarding, URL Filter, Parental Controls, DDNS, DHCP/DNS Editor, USB/FTP Server, SNTP Clock/NTP, **Fingerprint Login** (Android Keystore), **EN/AR UI**, and **System Light/Dark Theme**.
 
+> **Note:** ISP-locked Super Admin (`admin` / `IGD.AU1`) settings—such as `TR-069` and firmware flashing—are locked at the ISP firmware level and are **not** included in the app.
+
 ---
 
 ## 🌟 المميزات الرئيسية (بالعربي)
@@ -71,6 +73,8 @@ If you use a **ZTE ZXHN H188A** router in Egypt—whether from **WE (Telecom Egy
 - **🩺 تشخيص أعطال خط الـ VDSL2 وأدوات Ping & Traceroute:** تحليل تلقائي للـ `SNR` والـ `Attenuation` والـ `CRC Errors` مع فحص حي للبوابة والإنترنت والـ DNS، وأدوات **Ping** و **Traceroute** مدمجة وسجل لجودة الخط.
 - **📊 حاسبة الاستهلاك الشهري:** قراءة عدّادات الراوتر الفعلية (`Wi-Fi + LAN`) لحساب كل الترافيك على الشبكة (الإنترنت الوارد والصادر + النقل المحلي داخل الشبكة)، مع الحفاظ على الرصيد عند رسترة الراوتر والبدء من الصفر تلقائياً مع بداية كل شهر جديد.
 - **🛡️ الأمان، الـ NAT، الـ USB، والخصوصية:** مستوى الـ Firewall، حماية DoS، DMZ، Port Forwarding، حظر المواقع (`URL Filter`)، التحكم الأبوي، `DDNS`، تعديل DHCP و DNS، خادم FTP ومنفذ USB، ساعة الراوتر وخوادم الوقت، **الدخول بالبصمة** (عبر Android Keystore)، و**دعم اللغتين (EN / عربي)** والثيم التلقائي.
+
+> **ملاحظة:** إعدادات السوبر أدمن (`admin` / `IGD.AU1`) المقفولة من سوفتوير الشركة نفسها (مثل `TR-069` وتحديث الفيرموير) **غير موجودة** في التطبيق لأن التطبيق يعمل بصلاحيات حساب `user` فقط.
 
 ---
 
